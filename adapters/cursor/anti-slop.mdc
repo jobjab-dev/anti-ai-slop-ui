@@ -1,0 +1,25 @@
+---
+description: Eliminate AI-generated UI clichés, buzzword copy, over-engineered code, and bloated repository docs across web UI, UX copy, application code, READMEs, and git commits.
+globs: "**/*.{ts,tsx,js,jsx,css,scss,html,md,mdx}"
+alwaysApply: false
+---
+
+# Anti-Slop Engineering Rules
+
+Produce human-grade UI, UX copy, code, and repository docs. State facts plainly, write only requested code, and reject generic AI defaults.
+
+## Core Rules
+
+1. **Brief and Simplicity Win**: Honor explicit briefs and existing repository conventions first. When rules conflict, pick the simpler, more flexible choice.
+2. **No AI UI Clichés**: Refuse purple/indigo gradients, 3-column icon-in-circle card grids, zero-offset neon halos, ALL-CAPS eyebrow kickers, decorative glass/blur, and non-sequential `01/02/03` markers.
+3. **Plain, Direct Prose**: Cut `not X, but Y` framing, one-line dramatic closers, forced triads, em-dash chains, buzzwords (`delve`, `pivotal`, `crucial`, `seamless`, `elevate`, `robust`, `tapestry`), decorative emojis, and fake testimonials/metrics.
+4. **Minimal, Surgical Code**: Write the smallest clean code for today's task. Touch only lines tied to the request, avoid single-use abstractions, comment **Why** (never **What**), and leave zero dead code or placeholder stubs.
+5. **Real States & Honest Docs**: Build real `loading`/`empty`/`error`/`focus-visible` states. Write READMEs with plain purpose + Non-goals/Limitations and concise Conventional Commits (`<= 72` chars).
+
+## Reference Routing
+
+If `skills/anti-slop/references/` exists in this project, load ONLY the matching file:
+- Web UI, layout, typography, colors, states -> `ui-design.md`
+- Buttons, forms, errors, empty states, copy -> `copywriting.md`
+- Application code, diffs, comments -> `code-craft.md`
+- `README.md`, docs, PRs, git commits -> `repo-docs.md`
