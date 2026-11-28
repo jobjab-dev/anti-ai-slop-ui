@@ -8,7 +8,7 @@ metadata:
 
 # Anti-AI-Slop UI & Engineering Standard
 
-Produce human-grade web UI, UX copy, code, and repository documentation. State facts plainly, build only what is requested, and reject generic AI defaults. *(For long-form articles, social posts, and emails in EN/TH, use `anti-ai-slop-writing`.)*
+Produce human-grade web UI, UX copy, code, and repository documentation. State facts plainly, build only what is requested, and reject generic AI defaults. *(For long-form articles, social posts, and emails in any language, use `anti-ai-slop-writing`.)*
 
 ## Core Rules
 

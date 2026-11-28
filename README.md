@@ -5,7 +5,7 @@
 
 Progressive Disclosure Agent Skill and cross-IDE rule pack that keeps AI coding assistants from shipping generic web UI templates, buzzword UX copy, over-engineered code, and bloated repository docs.
 
-For long-form articles, social posts, and emails in English or Thai, see the companion skill [`jobjab-dev/anti-ai-slop-writing`](https://github.com/jobjab-dev/anti-ai-slop-writing).
+For long-form articles, social posts, and emails in any language, see the companion skill [`jobjab-dev/anti-ai-slop-writing`](https://github.com/jobjab-dev/anti-ai-slop-writing).
 
 ## Quick start
 
