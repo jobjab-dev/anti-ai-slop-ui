@@ -10,7 +10,7 @@ Produce human-grade UI, UX copy, code, and repository docs. State facts plainly,
 
 ## Core Rules
 
-1. **Brief and Simplicity Win**: Honor explicit briefs and existing repository conventions first. When rules conflict, pick the simpler, more flexible choice.
+1. **Usability, Familiarity, and Simplicity Win**: Honor explicit briefs and existing repository conventions first. Clarity and trust beat novelty; never sacrifice familiar controls for clever layouts or unnecessary motion. When rules conflict, pick the simpler, more flexible choice.
 2. **No AI UI Clichés**: Refuse purple/indigo gradients, 3-column icon-in-circle card grids, zero-offset neon halos, ALL-CAPS eyebrow kickers, decorative glass/blur, and non-sequential `01/02/03` markers.
 3. **Plain, Direct Prose**: Cut `not X, but Y` framing, one-line dramatic closers, forced triads, em-dash chains, buzzwords (`delve`, `pivotal`, `crucial`, `seamless`, `elevate`, `robust`, `tapestry`), decorative emojis, and fake testimonials/metrics.
 4. **Minimal, Surgical Code**: Write the smallest clean code for today's task. Touch only lines tied to the request, avoid single-use abstractions, comment **Why** (never **What**), and leave zero dead code or placeholder stubs.

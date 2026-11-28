@@ -15,8 +15,8 @@ Distilled from `impeccable` (`craft-floor`, `typeset`, `colorize`, `layout`) and
 
 | Surface Mode | Surfaces | Rule of Thumb |
 |---|---|---|
-| **Persuade** | Landing, pricing, marketing | Bold visual point of view, real product screenshots or live demo, one focal animation. |
-| **Operate** | Dashboards, settings, forms, admin | Predictable native controls, scanability, compact rhythm; restraint beats flair. |
+| **Persuade** | Landing, pricing, marketing | Clear hierarchy and point of view, real product screenshots or live demo, optional single focal animation (or none). |
+| **Operate** | Dashboards, POS, checkout, settings, forms, admin | Predictable native controls, scanability, compact rhythm; familiar standard patterns are a strength, and restraint beats flair. |
 | **Read** | Docs, changelogs, legal pages | Narrow `60–72ch` column, clear heading cadence, zero visual noise. |
 
 ## 3. Concrete Color & Typography Tokens (DO vs. DON'T)
@@ -71,5 +71,5 @@ h1, h2 { text-wrap: balance; margin-top: 2.25rem; margin-bottom: 0.75rem; }
 {!isLoading && !error && rows.length === 0 ? <EmptyInvoices onCreate={openCreate} /> : null}
 ```
 
-- **Motion**: Author at most one entrance/reveal moment (`prefers-reduced-motion: reduce` disables transforms). Never attach identical scroll fade-up animations to every section.
+- **Motion**: Author at most one entrance/reveal moment, or use zero animations (especially in Operate/Read modes); `prefers-reduced-motion: reduce` disables transforms. Never attach identical scroll fade-up animations to every section, and never animate buttons or controls in ways that hurt click accuracy.
 - **States floor**: Verify `hover`, `focus-visible`, `disabled`, `loading`, `empty`, `error`, and mobile `< 390px` width before finishing.

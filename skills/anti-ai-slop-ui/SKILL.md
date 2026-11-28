@@ -12,7 +12,7 @@ Produce human-grade web UI, UX copy, code, and repository documentation. State f
 
 ## Core Rules
 
-1. **Brief and Simplicity Win**: Follow the user's explicit brief and existing project style first. When two rules conflict, pick the simpler, more flexible option.
+1. **Usability, Familiarity, and Simplicity Win**: Follow the user's explicit brief and existing project style first. Clarity and trust beat novelty—never sacrifice familiar controls or button legibility for clever layouts or unnecessary motion. When two rules conflict, pick the simpler, more flexible option.
 2. **No AI UI Templates**: Refuse purple/indigo gradients, 3-column icon-in-circle card grids, neon glow halos, ALL-CAPS eyebrow kickers, decorative glass/blur, and non-sequential `01/02/03` numbering.
 3. **Plain, Direct Prose**: Cut `not X, but Y` framing, dramatic one-line closers, forced triads, em-dash overuse, buzzwords, decorative emojis, and invented social proof or metrics.
 4. **Minimal, Surgical Code**: Write the smallest clean code that solves the task. Touch only required lines, comment **Why** (never **What**), and leave zero dead code or placeholders.
