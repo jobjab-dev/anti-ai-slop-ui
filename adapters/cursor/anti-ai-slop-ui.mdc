@@ -4,7 +4,7 @@ globs: "**/*.{ts,tsx,js,jsx,css,scss,html,md,mdx}"
 alwaysApply: false
 ---
 
-# Anti-Slop Engineering Rules
+# Anti-AI-Slop UI & Engineering Rules
 
 Produce human-grade UI, UX copy, code, and repository docs. State facts plainly, write only requested code, and reject generic AI defaults.
 
@@ -18,7 +18,7 @@ Produce human-grade UI, UX copy, code, and repository docs. State facts plainly,
 
 ## Reference Routing
 
-If `skills/anti-slop/references/` exists in this project, load ONLY the matching file:
+If `skills/anti-ai-slop-ui/references/` exists in this project, load ONLY the matching file:
 - Web UI, layout, typography, colors, states -> `ui-design.md`
 - Buttons, forms, errors, empty states, copy -> `copywriting.md`
 - Application code, diffs, comments -> `code-craft.md`

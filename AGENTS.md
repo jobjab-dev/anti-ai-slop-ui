@@ -1,4 +1,4 @@
-# AGENTS.md — Anti-Slop Engineering Standard
+# AGENTS.md — Anti-AI-Slop UI & Engineering Standard
 
 Produce human-grade web UI, UX copy, code, and repository documentation. State facts plainly, build only what is requested, and reject generic AI defaults.
 
@@ -12,9 +12,9 @@ Produce human-grade web UI, UX copy, code, and repository documentation. State f
 
 ## Progressive Disclosure Routing
 
-When `skills/anti-slop/` is present, load ONLY the reference file needed for your current task:
-- `skills/anti-slop/SKILL.md` — Core rules, routing, and Slop Audit Checklist.
-- `skills/anti-slop/references/ui-design.md` — Web layout, typography, OKLCH/hex tokens, states.
-- `skills/anti-slop/references/copywriting.md` — Banned words, AI sentence patterns, UX microcopy.
-- `skills/anti-slop/references/code-craft.md` — Simplicity, surgical diffs, Why-only comments.
-- `skills/anti-slop/references/repo-docs.md` — README structure, docs hygiene, Conventional Commits.
+When `skills/anti-ai-slop-ui/` is present, load ONLY the reference file needed for your current task:
+- `skills/anti-ai-slop-ui/SKILL.md` — Core rules, routing, and Slop Audit Checklist.
+- `skills/anti-ai-slop-ui/references/ui-design.md` — Web layout, typography, OKLCH/hex tokens, states.
+- `skills/anti-ai-slop-ui/references/copywriting.md` — Banned words, AI sentence patterns, UX microcopy.
+- `skills/anti-ai-slop-ui/references/code-craft.md` — Simplicity, surgical diffs, Why-only comments.
+- `skills/anti-ai-slop-ui/references/repo-docs.md` — README structure, docs hygiene, Conventional Commits.

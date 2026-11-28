@@ -1,8 +1,8 @@
 <#
 .SYNOPSIS
-    Anti-Slop Skill Installer (Windows PowerShell 5.1+ / 7+)
+    Anti-AI-Slop UI Skill Installer (Windows PowerShell 5.1+ / 7+)
 .DESCRIPTION
-    Installs the anti-slop skill and IDE/agent adapters into a target project directory.
+    Installs the anti-ai-slop-ui skill and IDE/agent adapters into a target project directory.
     Supports both PowerShell flags (-Claude, -Cursor, -All) and GNU-style flags (--claude, --cursor, --all).
 #>
 
@@ -15,8 +15,8 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $TargetDir = '.'
-$RepoSlug = if ($env:ANTI_SLOP_REPO) { $env:ANTI_SLOP_REPO } else { 'jobjab-dev/anti-slop-skill' }
-$Branch = if ($env:ANTI_SLOP_BRANCH) { $env:ANTI_SLOP_BRANCH } else { 'main' }
+$RepoSlug = if ($env:ANTI_AI_SLOP_UI_REPO) { $env:ANTI_AI_SLOP_UI_REPO } else { 'jobjab-dev/anti-ai-slop-ui' }
+$Branch = if ($env:ANTI_AI_SLOP_UI_BRANCH) { $env:ANTI_AI_SLOP_UI_BRANCH } else { 'main' }
 $Force = $false
 $DryRun = $false
 
@@ -29,31 +29,31 @@ $DoCodex = $false
 $DoCline = $false
 $DoRoo = $false
 
-$MarkerStart = '<!-- anti-slop-skill:start -->'
-$MarkerEnd = '<!-- anti-slop-skill:end -->'
+$MarkerStart = '<!-- anti-ai-slop-ui:start -->'
+$MarkerEnd = '<!-- anti-ai-slop-ui:end -->'
 
 function Show-Usage {
     @'
 Usage: install.ps1 [OPTIONS]
 
-Install the anti-slop-skill into your current project.
+Install anti-ai-slop-ui into your current project.
 
 Agent / IDE Flags (PowerShell -Flag or GNU --flag syntax both work):
-  --claude        Install into .claude/skills/anti-slop/
-  --cursor        Install into .cursor/rules/anti-slop.mdc
-  --windsurf      Install into .windsurf/rules/anti-slop.md
+  --claude        Install into .claude/skills/anti-ai-slop-ui/
+  --cursor        Install into .cursor/rules/anti-ai-slop-ui.mdc
+  --windsurf      Install into .windsurf/rules/anti-ai-slop-ui.md
   --copilot       Install into .github/copilot-instructions.md
-  --antigravity   Install into .agents/skills/anti-slop/ and AGENTS.md
-  --codex         Install into .agents/skills/anti-slop/ and AGENTS.md
-  --cline         Install into .clinerules/anti-slop.md
-  --roo           Install into .roo/rules/anti-slop.md
+  --antigravity   Install into .agents/skills/anti-ai-slop-ui/ and AGENTS.md
+  --codex         Install into .agents/skills/anti-ai-slop-ui/ and AGENTS.md
+  --cline         Install into .clinerules/anti-ai-slop-ui.md
+  --roo           Install into .roo/rules/anti-ai-slop-ui.md
   --all           Install for all supported agents and IDEs
 
 Options:
   --target <dir>  Target project directory (default: current directory ".")
   --repo <owner/repo>
                   GitHub repository slug for remote install when run outside
-                  a local clone (or set $env:ANTI_SLOP_REPO)
+                  a local clone (or set $env:ANTI_AI_SLOP_UI_REPO)
   --branch <ref>  Git branch/tag for remote fetch (default: main)
   --force         Overwrite existing target files instead of marker-appending
   --dry-run       Print actions without writing files
@@ -125,7 +125,7 @@ if (-not ($DoClaude -or $DoCursor -or $DoWindsurf -or $DoCopilot -or $DoAntigrav
 }
 
 $ScriptDir = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
-$LocalSkillFile = Join-Path $ScriptDir 'skills\anti-slop\SKILL.md'
+$LocalSkillFile = Join-Path $ScriptDir 'skills\anti-ai-slop-ui\SKILL.md'
 $TempDir = $null
 $SourceRoot = $null
 
@@ -136,18 +136,18 @@ try {
         if ([string]::IsNullOrWhiteSpace($RepoSlug)) {
             throw 'Not running inside the skill repository. Pass --repo <owner>/<repo> to fetch remotely.'
         }
-        $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("anti-slop-" + [Guid]::NewGuid().ToString('N'))
+        $TempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("anti-ai-slop-ui-" + [Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $TempDir -Force | Out-Null
         $SourceRoot = $TempDir
         $RawBase = "https://raw.githubusercontent.com/$RepoSlug/$Branch"
 
         $SkillFiles = @(
-            'skills/anti-slop/SKILL.md',
-            'skills/anti-slop/references/ui-design.md',
-            'skills/anti-slop/references/copywriting.md',
-            'skills/anti-slop/references/code-craft.md',
-            'skills/anti-slop/references/repo-docs.md',
-            'adapters/cursor/anti-slop.mdc',
+            'skills/anti-ai-slop-ui/SKILL.md',
+            'skills/anti-ai-slop-ui/references/ui-design.md',
+            'skills/anti-ai-slop-ui/references/copywriting.md',
+            'skills/anti-ai-slop-ui/references/code-craft.md',
+            'skills/anti-ai-slop-ui/references/repo-docs.md',
+            'adapters/cursor/anti-ai-slop-ui.mdc',
             'adapters/copilot/copilot-instructions.md',
             'AGENTS.md'
         )
@@ -246,27 +246,27 @@ try {
 
     function Install-SkillBundle {
         param([string]$BaseRel)
-        Copy-SkillFile 'skills/anti-slop/SKILL.md' "$BaseRel/SKILL.md"
-        Copy-SkillFile 'skills/anti-slop/references/ui-design.md' "$BaseRel/references/ui-design.md"
-        Copy-SkillFile 'skills/anti-slop/references/copywriting.md' "$BaseRel/references/copywriting.md"
-        Copy-SkillFile 'skills/anti-slop/references/code-craft.md' "$BaseRel/references/code-craft.md"
-        Copy-SkillFile 'skills/anti-slop/references/repo-docs.md' "$BaseRel/references/repo-docs.md"
+        Copy-SkillFile 'skills/anti-ai-slop-ui/SKILL.md' "$BaseRel/SKILL.md"
+        Copy-SkillFile 'skills/anti-ai-slop-ui/references/ui-design.md' "$BaseRel/references/ui-design.md"
+        Copy-SkillFile 'skills/anti-ai-slop-ui/references/copywriting.md' "$BaseRel/references/copywriting.md"
+        Copy-SkillFile 'skills/anti-ai-slop-ui/references/code-craft.md' "$BaseRel/references/code-craft.md"
+        Copy-SkillFile 'skills/anti-ai-slop-ui/references/repo-docs.md' "$BaseRel/references/repo-docs.md"
     }
 
-    Write-Output "Installing Anti-Slop Skill into: $TargetAbs"
+    Write-Output "Installing Anti-AI-Slop UI Skill into: $TargetAbs"
 
     $AgentsSkillInstalled = $false
     $AgentsMdInstalled = $false
 
     if ($DoClaude) {
         Write-Output '-> Claude Code'
-        Install-SkillBundle '.claude/skills/anti-slop'
+        Install-SkillBundle '.claude/skills/anti-ai-slop-ui'
     }
 
     if ($DoAntigravity -or $DoCodex) {
         Write-Output '-> Antigravity / Codex'
         if (-not $AgentsSkillInstalled) {
-            Install-SkillBundle '.agents/skills/anti-slop'
+            Install-SkillBundle '.agents/skills/anti-ai-slop-ui'
             $AgentsSkillInstalled = $true
         }
         if (-not $AgentsMdInstalled) {
@@ -277,12 +277,12 @@ try {
 
     if ($DoCursor) {
         Write-Output '-> Cursor'
-        Copy-SkillFile 'adapters/cursor/anti-slop.mdc' '.cursor/rules/anti-slop.mdc'
+        Copy-SkillFile 'adapters/cursor/anti-ai-slop-ui.mdc' '.cursor/rules/anti-ai-slop-ui.mdc'
     }
 
     if ($DoWindsurf) {
         Write-Output '-> Windsurf'
-        Copy-SkillFile 'AGENTS.md' '.windsurf/rules/anti-slop.md'
+        Copy-SkillFile 'AGENTS.md' '.windsurf/rules/anti-ai-slop-ui.md'
     }
 
     if ($DoCopilot) {
@@ -292,17 +292,17 @@ try {
 
     if ($DoCline) {
         Write-Output '-> Cline'
-        Copy-SkillFile 'AGENTS.md' '.clinerules/anti-slop.md'
+        Copy-SkillFile 'AGENTS.md' '.clinerules/anti-ai-slop-ui.md'
     }
 
     if ($DoRoo) {
         Write-Output '-> Roo Code'
-        Copy-SkillFile 'AGENTS.md' '.roo/rules/anti-slop.md'
+        Copy-SkillFile 'AGENTS.md' '.roo/rules/anti-ai-slop-ui.md'
     }
 
     Write-Output ''
     Write-Output 'Done! Try prompting your AI agent with:'
-    Write-Output '  "Audit this UI, microcopy, and README using anti-slop before we ship."'
+    Write-Output '  "Audit this UI, microcopy, and README using anti-ai-slop-ui before we ship."'
 }
 finally {
     if ($TempDir -and (Test-Path -LiteralPath $TempDir)) {

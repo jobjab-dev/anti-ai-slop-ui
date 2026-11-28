@@ -1,14 +1,14 @@
 ---
-name: anti-slop
-description: Use when building, editing, or reviewing UI design, UX copy, application code, READMEs, or git commits to eliminate AI-generated visual clichés, robotic prose tells, over-engineering, and bloated docs.
+name: anti-ai-slop-ui
+description: Use when building, editing, or reviewing web UI design, UX microcopy, application code, READMEs, or git commits to eliminate AI-generated visual clichés, robotic UI copy, over-engineering, and bloated docs.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Anti-Slop Engineering Standard
+# Anti-AI-Slop UI & Engineering Standard
 
-Produce human-grade UI, copy, code, and repository documentation. State facts plainly, build only what is requested, and reject generic AI templates.
+Produce human-grade web UI, UX copy, code, and repository documentation. State facts plainly, build only what is requested, and reject generic AI defaults. *(For long-form articles, social posts, and emails in EN/TH, use `anti-ai-slop-writing`.)*
 
 ## Core Rules
 

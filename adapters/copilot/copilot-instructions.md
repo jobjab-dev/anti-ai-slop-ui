@@ -1,4 +1,4 @@
-# Anti-Slop Engineering Rules (GitHub Copilot)
+# Anti-AI-Slop UI & Engineering Rules (GitHub Copilot)
 
 When generating or reviewing web UI, UX copy, code, READMEs, or commit messages, enforce these rules:
 

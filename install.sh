@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Anti-Slop Skill Installer (macOS / Linux)
-# Installs the anti-slop skill and IDE adapters into a target project directory.
+# Anti-AI-Slop UI Skill Installer (macOS / Linux)
+# Installs the anti-ai-slop-ui skill and IDE adapters into a target project directory.
 
-DEFAULT_REPO="${ANTI_SLOP_REPO:-jobjab-dev/anti-slop-skill}"
-DEFAULT_BRANCH="${ANTI_SLOP_BRANCH:-main}"
+DEFAULT_REPO="${ANTI_AI_SLOP_UI_REPO:-jobjab-dev/anti-ai-slop-ui}"
+DEFAULT_BRANCH="${ANTI_AI_SLOP_UI_BRANCH:-main}"
 
 TARGET_DIR="."
 REPO_SLUG="$DEFAULT_REPO"
@@ -22,31 +22,31 @@ DO_CODEX=false
 DO_CLINE=false
 DO_ROO=false
 
-MARKER_START="<!-- anti-slop-skill:start -->"
-MARKER_END="<!-- anti-slop-skill:end -->"
+MARKER_START="<!-- anti-ai-slop-ui:start -->"
+MARKER_END="<!-- anti-ai-slop-ui:end -->"
 
 usage() {
   cat <<'EOF'
 Usage: install.sh [OPTIONS]
 
-Install the anti-slop-skill into your current project.
+Install anti-ai-slop-ui into your current project.
 
 Agent / IDE Flags (choose one or more, or --all):
-  --claude        Install into .claude/skills/anti-slop/
-  --cursor        Install into .cursor/rules/anti-slop.mdc
-  --windsurf      Install into .windsurf/rules/anti-slop.md
+  --claude        Install into .claude/skills/anti-ai-slop-ui/
+  --cursor        Install into .cursor/rules/anti-ai-slop-ui.mdc
+  --windsurf      Install into .windsurf/rules/anti-ai-slop-ui.md
   --copilot       Install into .github/copilot-instructions.md
-  --antigravity   Install into .agents/skills/anti-slop/ and AGENTS.md
-  --codex         Install into .agents/skills/anti-slop/ and AGENTS.md
-  --cline         Install into .clinerules/anti-slop.md
-  --roo           Install into .roo/rules/anti-slop.md
+  --antigravity   Install into .agents/skills/anti-ai-slop-ui/ and AGENTS.md
+  --codex         Install into .agents/skills/anti-ai-slop-ui/ and AGENTS.md
+  --cline         Install into .clinerules/anti-ai-slop-ui.md
+  --roo           Install into .roo/rules/anti-ai-slop-ui.md
   --all           Install for all supported agents and IDEs
 
 Options:
   --target <dir>  Target project directory (default: current directory ".")
   --repo <owner/repo>
                   GitHub repository slug for remote install when run outside
-                  a local clone (or set ANTI_SLOP_REPO)
+                  a local clone (or set ANTI_AI_SLOP_UI_REPO)
   --branch <ref>  Git branch/tag for remote fetch (default: main)
   --force         Overwrite existing target files instead of marker-appending
   --dry-run       Print actions without writing files
@@ -55,7 +55,7 @@ Options:
 Examples:
   ./install.sh --claude --cursor
   ./install.sh --all --target /path/to/my-app
-  curl -fsSL https://raw.githubusercontent.com/jobjab-dev/anti-slop-skill/main/install.sh | bash -s -- --all
+  curl -fsSL https://raw.githubusercontent.com/jobjab-dev/anti-ai-slop-ui/main/install.sh | bash -s -- --all
 EOF
 }
 
@@ -140,7 +140,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/skills/anti-slop/SKILL.md" ]]; then
+if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/skills/anti-ai-slop-ui/SKILL.md" ]]; then
   SOURCE_ROOT="$SCRIPT_DIR"
 else
   [[ -n "$REPO_SLUG" ]] || die "Not running inside the skill repository. Pass --repo <owner>/<repo> to fetch remotely."
@@ -150,12 +150,12 @@ else
   RAW_BASE="https://raw.githubusercontent.com/${REPO_SLUG}/${BRANCH}"
 
   SKILL_FILES=(
-    "skills/anti-slop/SKILL.md"
-    "skills/anti-slop/references/ui-design.md"
-    "skills/anti-slop/references/copywriting.md"
-    "skills/anti-slop/references/code-craft.md"
-    "skills/anti-slop/references/repo-docs.md"
-    "adapters/cursor/anti-slop.mdc"
+    "skills/anti-ai-slop-ui/SKILL.md"
+    "skills/anti-ai-slop-ui/references/ui-design.md"
+    "skills/anti-ai-slop-ui/references/copywriting.md"
+    "skills/anti-ai-slop-ui/references/code-craft.md"
+    "skills/anti-ai-slop-ui/references/repo-docs.md"
+    "adapters/cursor/anti-ai-slop-ui.mdc"
     "adapters/copilot/copilot-instructions.md"
     "AGENTS.md"
   )
@@ -249,27 +249,27 @@ merge_marked_file() {
 
 install_skill_bundle() {
   local base_dir="$1"
-  copy_file "skills/anti-slop/SKILL.md" "${base_dir}/SKILL.md"
-  copy_file "skills/anti-slop/references/ui-design.md" "${base_dir}/references/ui-design.md"
-  copy_file "skills/anti-slop/references/copywriting.md" "${base_dir}/references/copywriting.md"
-  copy_file "skills/anti-slop/references/code-craft.md" "${base_dir}/references/code-craft.md"
-  copy_file "skills/anti-slop/references/repo-docs.md" "${base_dir}/references/repo-docs.md"
+  copy_file "skills/anti-ai-slop-ui/SKILL.md" "${base_dir}/SKILL.md"
+  copy_file "skills/anti-ai-slop-ui/references/ui-design.md" "${base_dir}/references/ui-design.md"
+  copy_file "skills/anti-ai-slop-ui/references/copywriting.md" "${base_dir}/references/copywriting.md"
+  copy_file "skills/anti-ai-slop-ui/references/code-craft.md" "${base_dir}/references/code-craft.md"
+  copy_file "skills/anti-ai-slop-ui/references/repo-docs.md" "${base_dir}/references/repo-docs.md"
 }
 
-log "Installing Anti-Slop Skill into: ${TARGET_ABS}"
+log "Installing Anti-AI-Slop UI Skill into: ${TARGET_ABS}"
 
 AGENTS_SKILL_INSTALLED=false
 AGENTS_MD_INSTALLED=false
 
 if $DO_CLAUDE; then
   log "-> Claude Code"
-  install_skill_bundle ".claude/skills/anti-slop"
+  install_skill_bundle ".claude/skills/anti-ai-slop-ui"
 fi
 
 if $DO_ANTIGRAVITY || $DO_CODEX; then
   log "-> Antigravity / Codex"
   if ! $AGENTS_SKILL_INSTALLED; then
-    install_skill_bundle ".agents/skills/anti-slop"
+    install_skill_bundle ".agents/skills/anti-ai-slop-ui"
     AGENTS_SKILL_INSTALLED=true
   fi
   if ! $AGENTS_MD_INSTALLED; then
@@ -280,12 +280,12 @@ fi
 
 if $DO_CURSOR; then
   log "-> Cursor"
-  copy_file "adapters/cursor/anti-slop.mdc" ".cursor/rules/anti-slop.mdc"
+  copy_file "adapters/cursor/anti-ai-slop-ui.mdc" ".cursor/rules/anti-ai-slop-ui.mdc"
 fi
 
 if $DO_WINDSURF; then
   log "-> Windsurf"
-  copy_file "AGENTS.md" ".windsurf/rules/anti-slop.md"
+  copy_file "AGENTS.md" ".windsurf/rules/anti-ai-slop-ui.md"
 fi
 
 if $DO_COPILOT; then
@@ -295,14 +295,14 @@ fi
 
 if $DO_CLINE; then
   log "-> Cline"
-  copy_file "AGENTS.md" ".clinerules/anti-slop.md"
+  copy_file "AGENTS.md" ".clinerules/anti-ai-slop-ui.md"
 fi
 
 if $DO_ROO; then
   log "-> Roo Code"
-  copy_file "AGENTS.md" ".roo/rules/anti-slop.md"
+  copy_file "AGENTS.md" ".roo/rules/anti-ai-slop-ui.md"
 fi
 
 log ""
 log "Done! Try prompting your AI agent with:"
-log '  "Audit this UI, microcopy, and README using anti-slop before we ship."'
+log '  "Audit this UI, microcopy, and README using anti-ai-slop-ui before we ship."'
